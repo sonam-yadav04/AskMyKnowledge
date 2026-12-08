@@ -1,4 +1,4 @@
-from backend.ingestion.ingest import load_documents , chunck_documents
+from backend.app.ingestion.ingest import load_documents , chunck_documents
 
 docs = load_documents()
 print(f"Total pages: {len(docs)}\n")

@@ -1,4 +1,4 @@
-import  rag
+import  backend.app.generation.chain as chain
 from fastapi import FastAPI, HTTPException, Header
 from pydantic import BaseModel
 from fastapi.middleware.cors import  CORSMiddleware
@@ -25,7 +25,7 @@ async def chat(request: ChatRequest)-> dict:
             detail = "message can not be empty"
           
         )
-    answer = rag.get_answer(request.message)
+    answer = chain.get_answer(request.message)
     print("question:",request.message)
     print("answer:",answer)
     return {"question":request.message, "res": answer}
